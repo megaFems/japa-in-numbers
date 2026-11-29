@@ -1,0 +1,11 @@
+release_period,nationality,year,route,metric,expected_value,note
+September 2026,Nigeria,2022,Study,issued,118917,study visas issued incl. dependants
+September 2026,Nigeria,2022,Study,issued_main,58722,student main applicants
+September 2026,Nigeria,2022,Study,issued_dependant,60195,student dependants (more than main applicants)
+September 2026,Nigeria,2023,Work,issued,82325,work visas peak
+September 2026,Nigeria,2023,Work,issued_dependant,52726,
+September 2026,Nigeria,2024,Study,issued,27171,
+September 2026,Nigeria,2025,Study,issued,36922,
+September 2026,Nigeria,2025,Study,issued_dependant,6857,
+September 2026,Nigeria,2025,Work,issued,11758,work visas after the fall
+September 2026,Nigeria,2025,Work,issued_dependant,8257,

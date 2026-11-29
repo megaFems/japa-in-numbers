@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fct_visa_quarterly
+    description: >
+      Quarterly visa applications and outcomes for Nigeria and the comparison countries
+      (Ghana, Kenya, Zimbabwe, India, Pakistan), one row per quarter x country x route x visa type x applicant type.
+      {{ doc('metric_definitions') }}
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [quarter_label, nationality, route, visa_type, applicant_type]
+    columns:
+      - name: nationality
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('countries')
+                field: nationality
+      - name: issued
+        data_tests: [not_null, non_negative]
+      - name: refused
+        data_tests: [not_null, non_negative]
+      - name: applications
+        data_tests: [not_null, non_negative]
+
+  - name: mart_route_year
+    description: >
+      Country x calendar year x route, with all metrics. The latest year is partial and provisional;
+      `period_label` says so (e.g. "Jan-Sep 2026, provisional"). {{ doc('metric_definitions') }}
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [nationality, year, route]
+    columns:
+      - name: grant_rate
+        description: issued / (issued + refused).
+        data_tests: [between_zero_and_one]
+      - name: dependant_share
+        data_tests: [between_zero_and_one]
+      - name: period_label
+        data_tests: [not_null]
+
+  - name: mart_route_year_ending_sep
+    description: >
+      Country x year ending September x route. Use this to compare the latest provisional months with
+      the same months a year earlier. Only complete four-quarter windows. {{ doc('metric_definitions') }}
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [nationality, year_ending_sep, route]
+    columns:
+      - name: grant_rate
+        data_tests: [between_zero_and_one]
+
+  - name: mart_country_year
+    description: >
+      Country x calendar year, all routes together, with World Bank remittances alongside.
+      Remittances are in current US$; % of GDP moves with exchange rates (see README caveats).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [nationality, year]
+    columns:
+      - name: grant_rate
+        data_tests: [between_zero_and_one]

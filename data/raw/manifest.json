@@ -1,0 +1,39 @@
+{
+  "outcomes": {
+    "title": "Entry clearance visa applications and outcomes detailed datasets, year ending September 2026",
+    "period": "September 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afd7db5df17de35d3a44e5f/entry-clearance-visa-outcomes-datasets-sep-2026.xlsx",
+    "file": "entry-clearance-visa-outcomes-datasets-sep-2026.xlsx",
+    "bytes": 33477183,
+    "sha256": "e43c612005bca999558b8f0b9eca069e7f9c316c77b50816b79171a81bd28004",
+    "last_modified": "Wed, 18 Nov 2026 10:28:05 GMT",
+    "downloaded_at": "2026-11-27T22:40:08+00:00"
+  },
+  "summary": {
+    "title": "Entry clearance visas summary tables, year ending September 2026",
+    "period": "September 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afd7fb1df17de35d3a44e69/visas-summary-sep-2026-tables.ods",
+    "file": "visas-summary-sep-2026-tables.ods",
+    "bytes": 88716,
+    "sha256": "fec9385c96f14e2bf91c66877bc8df4b12a722cbc3ca296a76c86c3e5562f83a",
+    "last_modified": "Wed, 18 Nov 2026 10:36:33 GMT",
+    "downloaded_at": "2026-11-28T11:20:21+00:00"
+  },
+  "worldbank": {
+    "indicators": {
+      "BX.TRF.PWKR.CD.DT": "2026-11-11",
+      "BX.TRF.PWKR.DT.GD.ZS": "2026-11-11"
+    },
+    "countries": [
+      "NGA",
+      "GHA",
+      "IND",
+      "PAK",
+      "KEN",
+      "ZWE"
+    ],
+    "first_year": 2010,
+    "rows": 192,
+    "downloaded_at": "2026-11-28T11:27:14+00:00"
+  }
+}

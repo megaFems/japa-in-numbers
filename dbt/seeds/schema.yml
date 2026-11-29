@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: countries
+    description: Nigeria plus the five comparison countries, with ISO codes to join the World Bank data.
+    columns:
+      - name: nationality
+        description: Name exactly as the Home Office writes it.
+        data_tests: [unique, not_null]
+      - name: iso3
+        data_tests: [unique, not_null]
+      - name: role
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["focus", "comparison"]
+
+  - name: expected_headlines
+    description: >
+      Figures quoted in the README and LinkedIn post, pinned to the release they came from.
+      The test `assert_headline_figures_match` fails if the models stop reproducing them
+      for that release. Later releases are skipped, because the Home Office revises past figures.

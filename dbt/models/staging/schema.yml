@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_ho_visa_outcomes
+    description: Cleaned Home Office visa outcomes (Vis_D02), all nationalities, 2005 onwards.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [quarter_label, nationality, region, route, visa_type, visa_type_subgroup, applicant_type, outcome]
+    columns:
+      - name: year
+        data_tests: [not_null]
+      - name: quarter_num
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+      - name: nationality
+        data_tests: [not_null]
+      - name: route
+        description: Home Office visa type group.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Study", "Work", "Family", "Visitor", "Other"]
+      - name: applicant_type
+        description: Main applicant, Dependant, or Not split (Home Office 'All').
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Main applicant", "Dependant", "Not split"]
+      - name: outcome
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Issued", "Refused", "Withdrawn", "Lapsed"]
+      - name: decisions
+        data_tests: [not_null, non_negative]
+      - name: release_period
+        data_tests: [not_null]
+
+  - name: stg_ho_visa_applications
+    description: Cleaned Home Office visa applications (Vis_D01), all nationalities, 2005 onwards.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [quarter_label, nationality, region, route, visa_type, visa_type_subgroup, applicant_type]
+    columns:
+      - name: applicant_type
+        data_tests: [not_null]
+      - name: applications
+        data_tests: [not_null, non_negative]
+
+  - name: stg_ho_summary_by_nationality
+    description: Official summary tables (top 20 nationalities per route) for the reconcile test.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [summary_route, nationality]
+    columns:
+      - name: issued
+        data_tests: [not_null, non_negative]
+
+  - name: stg_wb_remittances
+    description: World Bank personal remittances received, one row per country and year.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [iso3, year]
+    columns:
+      - name: remittances_usd
+        description: Personal remittances received, current US$ (BX.TRF.PWKR.CD.DT).
+        data_tests: [non_negative]
+      - name: remittances_pct_gdp
+        description: Personal remittances received, % of GDP (BX.TRF.PWKR.DT.GD.ZS).

@@ -1,0 +1,35 @@
+name: japa_in_numbers
+version: "1.0.0"
+config-version: 2
+profile: japa_in_numbers
+
+# Run dbt from the repository root (run_pipeline.py does this), so the paths in
+# profiles.yml and models/sources.yml are relative to the root.
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  first_year: 2015           # analysis window starts here
+  focus_country: "Nigeria"
+
+models:
+  japa_in_numbers:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  japa_in_numbers:
+    countries:
+      +column_types:
+        display_order: integer
+
+flags:
+  send_anonymous_usage_stats: false

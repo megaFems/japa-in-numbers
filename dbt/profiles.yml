@@ -1,0 +1,7 @@
+japa_in_numbers:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: data/japa.duckdb
+      threads: 4

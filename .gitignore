@@ -1,0 +1,15 @@
+# data is downloaded by script, not stored in git
+data/raw/*
+!data/raw/manifest.json
+data/processed/*
+!data/processed/.gitkeep
+*.duckdb
+*.duckdb.wal
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# dbt build output
+target/
+dbt_packages/
+logs/

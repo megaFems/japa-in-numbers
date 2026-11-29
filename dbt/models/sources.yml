@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Parquet files written by pipeline/ingest_homeoffice.py and pipeline/ingest_worldbank.py.
+    meta:
+      external_location: "read_parquet('data/processed/{name}.parquet')"
+    tables:
+      - name: ho_visa_outcomes
+        description: >
+          Home Office Vis_D02, outcomes of entry clearance visa applications, by quarter, nationality,
+          visa type and applicant type. One row per combination; counts are decisions.
+      - name: ho_visa_applications
+        description: Home Office Vis_D01, entry clearance visa applications, same layout as Vis_D02.
+      - name: ho_summary_by_nationality
+        description: >
+          Home Office summary tables Vis_03a, Vis_04, Vis_05, Vis_06 (top 20 nationalities per route,
+          latest year ending). Used only to reconcile the detailed data.
+      - name: wb_remittances
+        description: World Bank personal remittances received (US$ and % of GDP), long format.
