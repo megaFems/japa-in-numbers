@@ -35,6 +35,8 @@ HEADERS = {"User-Agent": "japa-in-numbers data pipeline"}
 SOURCES = {
     "outcomes": r"^Entry clearance visa applications and outcomes detailed datasets, year ending (.+)$",
     "summary": r"^Entry clearance visas summary tables, year ending (.+)$",
+    "occupation": r"^Sponsored work entry clearance visas by occupation and industry \(SOC 2020\), year ending (.+)$",
+    "education": r"^Sponsored study entry clearance visas by course level, year ending (.+)$",
 }
 
 # Sheets in the detailed datasets file. The header sits on row 4 (three title rows above it).

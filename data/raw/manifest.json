@@ -35,5 +35,25 @@
     "first_year": 2010,
     "rows": 192,
     "downloaded_at": "2026-11-28T11:27:14+00:00"
+  },
+  "occupation": {
+    "title": "Sponsored work entry clearance visas by occupation and industry (SOC 2020), year ending September 2026",
+    "period": "September 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afd7ea3df17de35d3a44e63/occupation-soc2020-visas-datasets-sep-2026.xlsx",
+    "file": "occupation-soc2020-visas-datasets-sep-2026.xlsx",
+    "bytes": 8729399,
+    "sha256": "c48086c3caaef924a20b212f28c04e6558ff79ac3e83b8caec0ea9683b38ce10",
+    "last_modified": "Wed, 18 Nov 2026 10:32:03 GMT",
+    "downloaded_at": "2026-11-30T19:47:01+00:00"
+  },
+  "education": {
+    "title": "Sponsored study entry clearance visas by course level, year ending September 2026",
+    "period": "September 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afd7d5edf17de35d3a44e5d/education-visas-datasets-sep-2026.xlsx",
+    "file": "education-visas-datasets-sep-2026.xlsx",
+    "bytes": 1580235,
+    "sha256": "19d1ed561d03b0f43e3c6116324f3463879e8fd1c9a8250e89dbff39f8849cc4",
+    "last_modified": "Wed, 18 Nov 2026 10:26:38 GMT",
+    "downloaded_at": "2026-11-30T19:47:07+00:00"
   }
 }

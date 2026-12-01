@@ -7,7 +7,7 @@ included as context.
 Built from official UK Home Office statistics and World Bank data, with a reproducible pipeline
 (Python, DuckDB, dbt) and checks that stop the run if the numbers don't add up.
 
-**Status:** the pipeline, models and checks are complete. The dashboard (Tableau Public) is in progress.
+**Live dashboard:** https://public.tableau.com/app/profile/foluso.oluwafemi/viz/JapainNumbers/Dashboard1
 
 ![UK visas issued to Nigerian nationals, study and work, 2015-2026](docs/images/nigeria_study_work_visas.png)
 
